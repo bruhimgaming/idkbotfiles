@@ -1,0 +1,2 @@
+node TemplateBot.js
+pause
