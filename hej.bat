@@ -1,2 +1,3 @@
 node TemplateBot.js
-pause
+
+start
