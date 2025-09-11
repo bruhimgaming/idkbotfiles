@@ -21,7 +21,7 @@ const socket = io("https://www.windows93.net", {
 });
 
 // Join Trollbox
-socket.emit("user joined", "idkbot [;]", "blue", "", "");
+socket.emit("user joined", "idkbot [$]", "blue", "", "");
 
 // ================= GLOBALS =================
 
@@ -186,21 +186,21 @@ function c_bannedlist(data) {
 // ================= COMMAND MAP =================
 
 const commands = new Map([
-  [";hello", c_hello],
-  [";credits", c_credits],
-  [";time", c_time],
-  [";say ", c_say],
-  [";fish", c_fish],
-  [";help", c_help],
-  [";calc", c_calc],
-  [";pasta", c_pasta],
-  [";roll ", c_roll],
-  [";room", c_room],
-  [";gokart", c_gokart],
-  [";crash", c_crash],
-  [";ban", c_ban],
-  [";unban", c_unban],
-  [";bannedlist", c_bannedlist]
+  ["$hello", c_hello],
+  ["$credits", c_credits],
+  ["$time", c_time],
+  ["$say ", c_say],
+  ["$fish", c_fish],
+  ["$help", c_help],
+  ["$calc", c_calc],
+  ["$pasta", c_pasta],
+  ["$roll ", c_roll],
+  ["$room", c_room],
+  ["$gokart", c_gokart],
+  ["$crash", c_crash],
+  ["$ban", c_ban],
+  ["$unban", c_unban],
+  ["$bannedlist", c_bannedlist]
 ]);
 
 // ================= HANDLE MESSAGES =================
@@ -218,6 +218,7 @@ socket.on("message", (data) => {
     }
   }
 });
+
 
 
 
