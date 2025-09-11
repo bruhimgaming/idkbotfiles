@@ -2,7 +2,7 @@ const axios = require("axios");
 const io = require("socket.io-client");
 const mathjs = require("mathjs");
 
-const socket = io("https://www.windows93.net:8088", {
+const socket = io("https://www.windows93.net", {
   forceNew: true,
   transportOptions: {
     polling: {
@@ -218,6 +218,7 @@ socket.on("message", (data) => {
     }
   }
 });
+
 
 
 
