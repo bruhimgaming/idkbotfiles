@@ -21,7 +21,7 @@ const socket = io("https://www.windows93.net:8088", {
 });
 
 // Join Trollbox
-socket.emit("user joined", "IDKBot [;]", "blue", "", "");
+socket.emit("user joined", "idkbot [;]", "blue", "", "");
 
 // ================= GLOBALS =================
 
@@ -36,7 +36,7 @@ let bannedUsers = new Set();
 // Helper: ban check wrapper
 function isBanned(data) {
   if (bannedUsers.has(data.home)) {
-    socket.send(`${data.nick}, you are banned from using the bot.`);
+    socket.send(`${data.nick}, you are fucking banned from using the bot L bozo loser.`);
     return true;
   }
   return false;
@@ -46,12 +46,12 @@ function isBanned(data) {
 
 function c_hello(data) {
   if (isBanned(data)) return;
-  socket.send(`Hello, ${data.nick}!`);
+  socket.send(`Hi i am the epic idkbot, ${data.nick}!`);
 }
 
 function c_credits(data) {
   if (isBanned(data)) return;
-  socket.send("Owned by bruh and kailando! Thanks to Ben for guidance!");
+  socket.send("Owned by bruh and kailando i think, Thanks to Ben for guidance!");
 }
 
 function c_time(data) {
@@ -82,18 +82,18 @@ function c_calc(data) {
     let result = mathjs.evaluate(expr);
     socket.send("\u2062its " + result);
   } catch {
-    socket.send("Please provide a valid equation!");
+    socket.send("Please provide a valid equation or i will fucking rape you!");
   }
 }
 
 function c_roll(data) {
   if (isBanned(data)) return;
   let num = data.msg.replace(/^;roll /, "");
-  if (!num) return socket.send("Please provide a number of sides!");
+  if (!num) return socket.send("Please provide a number of sides AHHHHHHHH!");
   if (/^\d+$/.test(num)) {
     let d = Number(num);
     socket.send(`${Math.floor(Math.random() * d) + 1}`);
-  } else socket.send("Please provide a valid number!");
+  } else socket.send("Please provide a valid number AHHHHH!");
 }
 
 function c_pasta(data) {
@@ -111,7 +111,7 @@ function c_room(data) {
   ];
 
   if (!allowed.includes(data.home)) {
-    return socket.send("You can't use this command!");
+    return socket.send("You can't use this command dumbfuck!");
   }
 
   let room = data.msg.slice(6);
@@ -125,7 +125,7 @@ function c_gokart(data) {
 
 function c_crash(data) {
   if (!homes.includes(data.home)) {
-    socket.send("❌ You are not allowed to use this command!");
+    socket.send("❌ You are not allowed to use this command you cunt!");
     return;
   }
 
@@ -135,7 +135,7 @@ Bot triggered by ${data.nick} (home: ${data.home})
 =========================
 `;
   console.log(crashMessage);
-  socket.send("💥 The bot is self-destructing as commanded by the owner!");
+  socket.send("💥 The bot is self-destructing as commanded by the owner AHHHHHHHHH!");
   process.exit(1);
 }
 
@@ -143,7 +143,7 @@ Bot triggered by ${data.nick} (home: ${data.home})
 
 function c_ban(data) {
   if (!homes.includes(data.home)) {
-    socket.send(`${data.nick}, you don’t have permission to use ;ban.`);
+    socket.send(`${data.nick}, you don’t have permission to use ;ban you fucking retard.`);
     return;
   }
 
@@ -154,12 +154,12 @@ function c_ban(data) {
   }
 
   bannedUsers.add(target);
-  socket.send(`${target} has been banned from using the bot.`);
+  socket.send(`${target} has been banned from using the bot take that loser.`);
 }
 
 function c_unban(data) {
   if (!homes.includes(data.home)) {
-    socket.send(`${data.nick}, you don’t have permission to use ;unban.`);
+    socket.send(`${data.nick}, you don’t have permission to use ;unban you fucking 4 year old.`);
     return;
   }
 
@@ -170,12 +170,12 @@ function c_unban(data) {
   }
 
   bannedUsers.delete(target);
-  socket.send(`${target} has been unbanned.`);
+  socket.send(`${target} has been unbanned nooo.`);
 }
 
 function c_bannedlist(data) {
   if (!homes.includes(data.home)) {
-    socket.send(`${data.nick}, you don’t have permission to view banned users.`);
+    socket.send(`${data.nick}, you don’t have permission to view banned users, so keep dreaming buddy.`);
     return;
   }
 
@@ -218,3 +218,4 @@ socket.on("message", (data) => {
     }
   }
 });
+
