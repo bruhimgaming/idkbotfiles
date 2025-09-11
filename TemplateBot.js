@@ -67,7 +67,7 @@ function c_say(data) {
 
 function c_fish(data) {
   if (isBanned(data)) return;
-  socket.send("gulp gulp");
+  socket.send("*flops like a fish*");
 }
 
 function c_help(data) {
@@ -175,7 +175,7 @@ function c_unban(data) {
 
 function c_bannedlist(data) {
   if (!homes.includes(data.home)) {
-    socket.send(`${data.nick}, you don’t have permission to view banned users, so keep dreaming buddy.`);
+    socket.send(`${data.nick}, you don’t have permission to view banned users, so keep dreaming buddy or have sex with gamma.`);
     return;
   }
 
@@ -218,4 +218,5 @@ socket.on("message", (data) => {
     }
   }
 });
+
 
