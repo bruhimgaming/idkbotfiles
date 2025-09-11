@@ -13,7 +13,7 @@ const socket = io("https://www.windows93.net:8088", {
         "Cache-Control": "no-cache",
         "Connection": "keep-alive",
         "Origin": "http://www.windows93.net",
-        "Referer": "http://www.windows93.net/trollbox/index.php",
+        "Referer": "http://www.windows93.net/#!trollbox/",
         "User-Agent": "Mozilla/5.0"
       }
     }
@@ -27,7 +27,7 @@ socket.emit("user joined", "idkbot [;]", "blue", "", "");
 
 // trusted users (homes)
 const homes = [
-  "d7492df3e82b56c8cf173293e3e517d63c09f7d2da4900541d3b965d6a0b5f03"
+  "11ca5cb4b78eb6d4974e3ecf679b7040024e562f22d35d6e58e41ac6107b87a5"
 ];
 
 // banned users (store home IDs, not nicks!)
@@ -218,5 +218,6 @@ socket.on("message", (data) => {
     }
   }
 });
+
 
 
